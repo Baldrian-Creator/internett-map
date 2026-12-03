@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Video Call Globe + QR</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="qr.css">
+</head>
+<body>
+  <div id="globeViz" aria-label="Interactive globe showing submarine cables"></div>
+
+  <main class="app-panel">
+    <h1>Video Call Globe</h1>
+
+    <div class="route-fields">
+      <div class="field">
+        <label for="fromCity">Fra</label>
+        <input id="fromCity" type="text" value="" placeholder="scan a capital" autocomplete="off" />
+        <button class="scan-btn" type="button" data-target="fromCity">Scan QR</button>
+      </div>
+      <div class="field">
+        <label for="toCity">Til</label>
+        <input id="toCity" type="text" value="" placeholder="scan a capital" autocomplete="off" />
+        <button class="scan-btn" type="button" data-target="toCity">Scan QR</button>
+      </div>
+    </div>
+
+    <button id="routeButton" type="button">Visualize Call</button>
+    <a id="resetLink" href="#" hidden>Start over</a>
+    <div id="routeStatus" role="status" aria-live="polite">
+      Scan a capital on the paper map with your phone camera.
+    </div>
+  </main>
+
+  <div id="scanOverlay" hidden>
+    <div class="scan-box">
+      <p id="scanTitle">Point the camera at a QR code</p>
+      <div id="scanReader"></div>
+      <button id="scanCancel" type="button">Cancel</button>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/globe.gl"></script>
+  <script src="https://unpkg.com/html5-qrcode"></script>
+  <script src="script.js"></script>
+  <script src="qr.js"></script>
+</body>
+</html>

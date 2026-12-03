@@ -1,0 +1,9 @@
+.field .scan-btn{margin-top:10px;width:100%;height:48px;border:2px solid #285a70;border-radius:12px;background:#fff;color:#111;font:inherit;font-size:18px;font-weight:600;cursor:pointer}
+.field .scan-btn:hover{background:#e8f6f9}
+.field .scan-btn.done{background:#20a5bd;color:#fff;border-color:#20a5bd}
+#scanOverlay{position:fixed;inset:0;z-index:10;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center}
+#scanOverlay[hidden]{display:none}
+.scan-box{background:#fff;border-radius:18px;padding:20px;width:min(420px,92vw);text-align:center}
+.scan-box p{margin:0 0 12px;font-weight:700;color:#111}
+#scanReader{width:100%}
+#scanCancel{margin-top:12px;height:44px;padding:0 24px;border-radius:12px;border:2px solid #285a70;background:#fff;font:inherit;font-size:16px;cursor:pointer}

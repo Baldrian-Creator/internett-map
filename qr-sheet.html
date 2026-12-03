@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><title>QR codes for the map</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body{font-family:system-ui,sans-serif;margin:24px;color:#111}
+textarea{width:100%;height:150px;font:14px monospace}
+button{padding:10px 18px;font-size:16px;margin:8px 0;cursor:pointer}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:16px;margin-top:16px}
+.card{border:1px solid #999;border-radius:10px;padding:10px;text-align:center;break-inside:avoid}
+.card div.q{display:flex;justify-content:center}
+.card b{display:block;margin-top:6px}
+@media print{textarea,button,p.help{display:none}body{margin:0}}
+</style></head><body>
+<h1>QR codes for the big map</h1>
+<p class="help">One line per capital: <code>City, Country</code>. Each QR is a link to your page with the city in it, so the normal phone camera opens it. Print this page and cut out or place each code on the map.</p>
+<p class="help">Your hosted page address (where index.html lives):<br><input id="base" size="60" value="https://YOUR-SITE.github.io/globe/"></p>
+<textarea id="list">Oslo, Norway
+Seoul, South Korea
+Tokyo, Japan
+Washington, D.C., United States
+London, United Kingdom
+Paris, France
+Berlin, Germany
+Madrid, Spain
+Rome, Italy
+Reykjavik, Iceland
+Nairobi, Kenya
+Cairo, Egypt
+Pretoria, South Africa
+Brasilia, Brazil
+Buenos Aires, Argentina
+Ottawa, Canada
+Canberra, Australia
+New Delhi, India
+Beijing, China
+Jakarta, Indonesia</textarea><br>
+<button id="go">Make QR codes</button> <button onclick="window.print()">Print</button>
+<div id="grid"></div>
+<script src="https://unpkg.com/qrcodejs@1.0.0/qrcode.min.js"></script>
+<script>
+function make(){
+  const grid=document.getElementById('grid'); grid.replaceChildren();
+  document.getElementById('list').value.split('\n').map(s=>s.trim()).filter(Boolean).forEach(t=>{
+    const c=document.createElement('div'); c.className='card';
+    const q=document.createElement('div'); q.className='q'; c.appendChild(q);
+    const b=document.createElement('b'); b.textContent=t; c.appendChild(b);
+    grid.appendChild(c);
+    const url=document.getElementById('base').value.replace(/\/?$/,'/')+'?city='+encodeURIComponent(t);
+    new QRCode(q,{text:url,width:160,height:160,correctLevel:QRCode.CorrectLevel.M});
+  });
+}
+document.getElementById('go').onclick=make; make();
+</script></body></html>
