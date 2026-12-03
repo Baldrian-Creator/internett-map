@@ -1,0 +1,18 @@
+html,body{overscroll-behavior:none}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:5;max-height:78vh;overflow-y:auto;
+  background:rgba(255,255,255,.96);border-radius:22px 22px 0 0;box-shadow:0 -6px 24px rgba(0,0,0,.18);
+  padding:6px 18px calc(18px + env(safe-area-inset-bottom));transition:transform .25s}
+.sheet.closed{transform:translateY(calc(100% - 64px))}
+.grab{display:block;margin:4px auto 6px;width:56px;height:8px;border:0;border-radius:6px;background:#c5d3da;padding:0}
+.sheet h1{margin:4px 0 10px;font-size:24px}
+.trip{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px;font-weight:700}
+.trip .chip{background:#e4f5f8;border:2px solid #20a5bd;color:#111;border-radius:999px;padding:6px 12px;font-size:15px}
+.trip .chip.last{background:#20a5bd;color:#fff}
+.trip .arrow{color:#285a70}
+#reader{width:100%;border-radius:14px;overflow:hidden;margin-bottom:10px}
+#reader:empty{display:none}
+.main-btn{width:100%;height:56px;border:0;border-radius:14px;background:#20a5bd;color:#fff;font:inherit;font-size:20px;font-weight:700;cursor:pointer}
+.main-btn.on{background:#285a70}
+.link-btn{background:none;border:0;color:#285a70;text-decoration:underline;font:inherit;font-size:16px;margin-top:8px;padding:8px 0;cursor:pointer}
+#routeStatus{margin-top:12px;font-size:16px;line-height:1.4}
+#routeWeather{margin-top:10px}
